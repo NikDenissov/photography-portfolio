@@ -72,3 +72,16 @@ export async function getProject(project_slug: string) {
         })),
     };
 }
+
+export async function getSiteSettings() {
+    const { data, error } = await supabase
+        .from("site_settings")
+        .select(`*`)
+        .single();
+
+    if (error) {
+        throw error;
+    }
+
+    return data;
+}
