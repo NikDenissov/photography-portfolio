@@ -1,17 +1,6 @@
-import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
-import { defaultSiteSettings, getSiteSettings, type SiteSettings } from "../services/fetcher.ts";
-
-interface SiteSettingsState {
-    data: SiteSettings;
-    loading: boolean;
-    error: boolean;
-}
-
-const SiteSettingsContext = createContext<SiteSettingsState>({
-    data: defaultSiteSettings,
-    loading: false,
-    error: false,
-});
+import { useEffect, useState, type ReactNode } from "react";
+import { defaultSiteSettings, getSiteSettings } from "../services/fetcher.ts";
+import { SiteSettingsContext, type SiteSettingsState } from "./SiteSettingsContextValue.ts";
 
 export function SiteSettingsProvider({ children }: { children: ReactNode }) {
     const [state, setState] = useState<SiteSettingsState>({
@@ -41,8 +30,4 @@ export function SiteSettingsProvider({ children }: { children: ReactNode }) {
             {children}
         </SiteSettingsContext.Provider>
     );
-}
-
-export function useSiteSettings() {
-    return useContext(SiteSettingsContext);
 }

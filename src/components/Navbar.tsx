@@ -1,7 +1,7 @@
 import "../styles/global.css";
 import "./Navbar.css";
 import { Link } from "react-router-dom";
-import { useSiteSettings } from "../contexts/SiteSettingsContext";
+import { useSiteSettings } from "../hooks/useSiteSettings.ts";
 
 export function Navbar() {
     const { data } = useSiteSettings();

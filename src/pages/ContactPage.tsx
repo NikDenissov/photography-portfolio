@@ -1,5 +1,5 @@
 import "./ContactPage.css";
-import { useSiteSettings } from "../contexts/SiteSettingsContext";
+import { useSiteSettings } from "../hooks/useSiteSettings.ts";
 
 export function ContactPage() {
     const svgAssets = import.meta.glob('../assets/*.svg', { eager: true, query: "?url", import: "default" });
