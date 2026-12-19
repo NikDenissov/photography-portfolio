@@ -73,15 +73,51 @@ export async function getProject(project_slug: string) {
     };
 }
 
-export async function getSiteSettings() {
-    const { data, error } = await supabase
-        .from("site_settings")
-        .select(`*`)
-        .single();
+export interface SiteSettings {
+    site_name: string;
+    contacts_description: string;
+    contacts_instagram: string;
+    contacts_email: string;
+}
 
-    if (error) {
-        throw error;
+export const defaultSiteSettings: SiteSettings = {
+    site_name: "SITE NAME",
+    contacts_description: "Have a project in mind? I'd love to hear from you.",
+    contacts_instagram: "https://www.instagram.com/",
+    contacts_email: "hello@example.com",
+};
+
+let siteSettingsRequest: Promise<SiteSettings> | undefined;
+
+export function getSiteSettings(): Promise<SiteSettings> {
+    if (!siteSettingsRequest) {
+        const supabaseConfigured = Boolean(
+            import.meta.env.VITE_SUPABASE_URL &&
+            import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY
+        );
+
+        if (!supabaseConfigured) {
+            siteSettingsRequest = Promise.resolve(defaultSiteSettings);
+            return siteSettingsRequest;
+        }
+
+        siteSettingsRequest = Promise.resolve()
+            .then(async () => {
+                const { data, error } = await supabase
+                    .from("site_settings")
+                    .select("site_name, contacts_description, contacts_instagram, contacts_email")
+                    .single();
+
+                if (error) {
+                    throw error;
+                }
+
+                return { ...data } as SiteSettings;
+            })
+            .catch(() => {
+                return defaultSiteSettings;
+            });
     }
 
-    return data;
+    return siteSettingsRequest;
 }

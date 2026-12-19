@@ -1,6 +1,6 @@
-import { useParams } from "react-router-dom";
 import "./ProjectDetailsPage.css";
-import {getProject} from "../services/fetcher.ts";
+import { useParams } from "react-router-dom";
+import { getProject } from "../services/fetcher.ts";
 import { useEffect, useState } from "react";
 
 type Project = Awaited<ReturnType<typeof getProject>>;
