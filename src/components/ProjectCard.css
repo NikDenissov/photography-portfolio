@@ -5,6 +5,7 @@
 .project-card img {
     width: 100%;
     height: 90%;
+    margin: 0;
     object-fit: contain;
     display: block;
 }

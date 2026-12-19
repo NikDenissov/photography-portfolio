@@ -2,6 +2,7 @@ nav {
     display: flex;
     flex-wrap: nowrap;
     align-items: center;
+    gap: var(--spacing-small);
     font-size: large;
     margin-top: var(--spacing-small);
     margin-bottom: var(--spacing-medium);
@@ -10,6 +11,4 @@ nav {
 .nav-item {
     flex: 0 0 auto;
     white-space: nowrap;
-    padding-left: var(--spacing-small);
-    padding-right: var(--spacing-small);
 }
