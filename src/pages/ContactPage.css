@@ -1,3 +1,17 @@
+.info {
+    width: 50%;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+p {
+    margin-bottom: var(--spacing-xsmall);
+}
+
+.info > p {
+    margin-bottom: var(--spacing-medium);
+}
+
 a img {
     display: inline-block;
     height: 1.5rem;
