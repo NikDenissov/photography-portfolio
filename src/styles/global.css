@@ -12,6 +12,7 @@
     padding: 0;
     box-sizing: border-box;
     font-family: "EB Garamond", serif;
+    font-weight: 100;
     color: var(--text-color);
     background-color: var(--primary-color);
 }
