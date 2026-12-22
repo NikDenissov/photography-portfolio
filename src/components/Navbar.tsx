@@ -9,8 +9,10 @@ export function Navbar() {
     return (
         <nav>
             <Link to="/" className = "nav-item">{data.site_name}</Link>
-            <Link to="/" className = "nav-item">Projects</Link>
-            <Link to="/contact" className = "nav-item">Contact</Link>
+            <div className = "nav-column">
+                <Link to="/projects" className = "nav-item">projects</Link>
+                <Link to="/info" className = "nav-item">info</Link>
+            </div>
         </nav>
     );
 }

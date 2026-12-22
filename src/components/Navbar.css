@@ -1,14 +1,20 @@
 nav {
     display: flex;
     flex-wrap: nowrap;
-    align-items: center;
-    gap: var(--spacing-small);
+    align-items: start;
+    justify-content: space-between;
     font-size: large;
     margin-top: var(--spacing-small);
     margin-bottom: var(--spacing-medium);
 }
 
-.nav-item {
+.nav-column {
+    display: flex;
+    flex-direction: column;
+    row-gap: var(--spacing-xsmall);
+}
+
+.nav-column, .nav-item {
     flex: 0 0 auto;
     white-space: nowrap;
 }
