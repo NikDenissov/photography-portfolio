@@ -11,10 +11,13 @@ type ProjectProperties = {
 };
 
 export function ProjectCard({ project } : ProjectProperties) {
+
     return (
         <Link to={`/projects/${project.slug}`} className = "project-card" key={`project-link-${project.slug}`}>
-            <img src={project.coverImage} alt={project.title} />
-            <p>{project.title}</p>
+            <figure>
+                <img src={project.coverImage} alt={project.title} />
+                <figcaption>{project.title}</figcaption>
+            </figure>
         </Link>
     )
 }

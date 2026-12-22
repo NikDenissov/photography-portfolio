@@ -10,7 +10,7 @@
     display: block;
 }
 
-.project-card p {
+.project-card figcaption {
     height: auto;
     text-align: center;
     margin-top: var(--spacing-xsmall);
