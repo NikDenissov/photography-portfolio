@@ -73,6 +73,35 @@ export async function getProject(project_slug: string) {
     };
 }
 
+export async function getLandingImages() {
+    const { data, error } = await supabase
+        .from("landing_images")
+        .select(`
+            id,
+            image_url,
+            top,
+            left,
+            width,
+            alt`)
+        .order("id", { ascending: true });
+
+    if (error) {
+        throw error;
+    }
+
+    return data.map((image) => ({
+        id: image.id,
+        image_url: supabase.storage
+            .from("photos")
+            .getPublicUrl(image.image_url).data.publicUrl,
+        top: image.top,
+        left: image.left,
+        width: image.width,
+        alt: image.alt
+    }));
+}
+
+
 export interface SiteSettings {
     site_name: string;
     contacts_description: string;
