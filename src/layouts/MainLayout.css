@@ -14,6 +14,11 @@
 footer {
     margin-top: var(--spacing-medium);
     margin-bottom: var(--spacing-small);
+    display: flex;
+    justify-content: center;
+    align-items: baseline;
+    gap: var(--spacing-small);
+    font-size: medium;
 }
 
 /* Responsive configs */
