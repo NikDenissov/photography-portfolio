@@ -110,7 +110,7 @@ export interface SiteSettings {
 }
 
 export const defaultSiteSettings: SiteSettings = {
-    site_name: "Site Name",
+    site_name: "home",
     contacts_description: "Have a project in mind? I'd love to hear from you.",
     contacts_instagram: "https://www.instagram.com/",
     contacts_email: "hello@example.com",
