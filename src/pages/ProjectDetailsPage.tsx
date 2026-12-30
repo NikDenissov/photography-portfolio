@@ -12,8 +12,11 @@ export function ProjectDetailsPage() {
     const { slug } = useParams();
 
     useEffect(() => {
+        let active = true;
+
         async function loadProject() {
             if (!slug) {
+                setProject(null);
                 setError("Project not found.");
                 setLoading(false);
                 return;
@@ -24,15 +27,19 @@ export function ProjectDetailsPage() {
 
             try {
                 const data = await getProject(slug);
-                setProject(data);
+                if (active) setProject(data);
             } catch {
-                setError("Failed to load project.");
+                if (active) setError("Failed to load project.");
             } finally {
-                setLoading(false);
+                if (active) setLoading(false);
             }
         }
 
         loadProject();
+
+        return () => {
+            active = false;
+        };
     }, [slug]);
 
     if (loading) return <p>Loading project...</p>;
