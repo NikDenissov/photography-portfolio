@@ -12,6 +12,7 @@ export async function getProjects() {
                 is_cover
             )
         `)
+        .order("order", { ascending: true })
         .order("created_at", { ascending: false });
 
     if (error) {
