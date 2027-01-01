@@ -59,6 +59,8 @@ export function ProjectDetailsPage() {
                         key={photo.image_url}
                         src={photo.image_url}
                         alt={project.title}
+                        loading="lazy"
+                        decoding="async"
                     />))
                 }
             </div>

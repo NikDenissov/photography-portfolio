@@ -15,7 +15,13 @@ export function ProjectCard({ project } : ProjectProperties) {
     return (
         <Link to={`/projects/${project.slug}`} className = "project-card" key={`project-link-${project.slug}`}>
             <figure>
-                <img src={project.coverImage} alt={project.title} />
+                <img
+                    key={project.coverImage}
+                    src={project.coverImage}
+                    alt={project.title}
+                    loading="lazy"
+                    decoding="async"
+                />
                 <figcaption>{project.title}</figcaption>
             </figure>
         </Link>
