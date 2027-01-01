@@ -48,7 +48,8 @@ export async function getProject(project_slug: string) {
             description,
             project_images (
                 image_url,
-                order
+                order,
+                is_hidden
             )
         `)
         .eq("slug", project_slug)
@@ -64,7 +65,7 @@ export async function getProject(project_slug: string) {
 
     return {
         ...data,
-        project_images: data.project_images.map((image) => ({
+        project_images: data.project_images.filter((image) => image.is_hidden !== true).map((image) => ({
             ...image,
             image_url: supabase.storage
                 .from("photos")
