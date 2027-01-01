@@ -5,7 +5,7 @@ nav {
     justify-content: space-between;
     font-size: large;
     margin-top: var(--spacing-small);
-    margin-bottom: var(--spacing-medium);
+    margin-bottom: var(--spacing-large);
 }
 
 .nav-column {
